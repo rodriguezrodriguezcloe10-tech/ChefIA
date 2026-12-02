@@ -129,8 +129,8 @@ function translate(){
  const dict=maps[lang]||{};
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
- nodes.forEach(n=>{const raw=n.nodeValue,trim=raw.trim();if(!trim)return;const base=reverse[trim]||trim;const translated=dict[base];if(translated)n.nodeValue=raw.replace(trim,translated)});
- document.querySelectorAll('input[placeholder],button[aria-label]').forEach(el=>{const attr=el.hasAttribute('placeholder')?'placeholder':'aria-label';const raw=el.getAttribute(attr);const base=reverse[raw]||raw;if(dict[base])el.setAttribute(attr,dict[base])});
+ nodes.forEach(n=>{const raw=n.nodeValue,trim=raw.trim();if(!trim)return;const base=reverse[trim]||trim;const translated=lang==='es'?base:(dict[base]||base);if(translated!==trim)n.nodeValue=raw.replace(trim,translated)});
+ document.querySelectorAll('input[placeholder],button[aria-label]').forEach(el=>{const attr=el.hasAttribute('placeholder')?'placeholder':'aria-label';const raw=el.getAttribute(attr);const base=reverse[raw]||raw;el.setAttribute(attr,lang==='es'?base:(dict[base]||base))});
  document.documentElement.lang=lang;
  langBtn.textContent=lang.toUpperCase();
 }
