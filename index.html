@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="es">
 <head>
+<meta name="description" content="ChefIA: recetas, asistente de cocina y organización de tu lista de la compra.">
+<meta name="theme-color" content="#946b4a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="ChefIA: recetas, asistente de cocina y organización de tu lista de la compra.">
 <title>ChefIA — Cada plato cuenta una historia</title>
@@ -78,4 +82,9 @@ $("#themeBtn").onclick=()=>{let t=document.documentElement.dataset.theme==="dark
 $("#langBtn").onclick=()=>{language=language==="es"?"en":"es";put("language",language);alert(language==="en"?"English mode is a prototype: recipe content remains in Spanish.":"El contenido vuelve a mostrarse en español.")};
 $("#categoryFilter").innerHTML='<option value="">Todas las categorías</option>'+CATS.map(([c])=>`<option>${c}</option>`).join("");
 renderHome();renderTips();renderRecipes();
-</script></body></html>
+</script><script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
+</body></html>
