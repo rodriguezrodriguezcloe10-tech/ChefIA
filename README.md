@@ -30,3 +30,21 @@ Sube los archivos a la raíz del repositorio y confirma los cambios en la rama `
 
 ## Idiomas y recetario ampliado
 La interfaz permite seleccionar español, francés e inglés. El recetario incluye 70 recetas; los nombres, ingredientes y pasos de las recetas se mantienen en español en esta versión.
+
+
+## Funciones ampliadas (ChefIA Plus)
+
+- Planificador semanal local para desayuno, comida y cena.
+- Generación de lista semanal a partir de las recetas planificadas y unificación de ingredientes con el mismo nombre.
+- Recetas internacionales: italiana, mexicana, japonesa, francesa y asiática.
+- Búsqueda de recetas para aprovechar ingredientes disponibles.
+- Sugerencias generales de sustitución (hay que revisar siempre alérgenos y etiquetas).
+- Datos nutricionales por ración introducidos por el usuario con su fuente; la aplicación no inventa cifras.
+- Coste estimado introducido por el usuario y filtro por presupuesto.
+- Valoraciones locales, historial con fecha y perfil ampliado.
+- Compartir recetas mediante el menú del dispositivo o copiando el texto.
+- Fotografías ilustrativas externas por categoría; necesitan conexión a Internet y pueden no representar exactamente cada plato.
+
+### Límites de esta versión
+
+Los datos del planificador, perfil, valoraciones, costes, nutrición e historial se guardan en el navegador de cada dispositivo. No hay cuentas reales ni sincronización en la nube. El planificador no suma cantidades de ingredientes distintos ni calcula precios reales de supermercados. Las traducciones de la interfaz y el contenido de las recetas no están completamente traducidos; parte de las nuevas pantallas aparece en español. Las fotografías son ilustrativas y proceden de un servicio externo.
