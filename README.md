@@ -48,3 +48,9 @@ La interfaz permite seleccionar español, francés e inglés. El recetario inclu
 ### Límites de esta versión
 
 Los datos del planificador, perfil, valoraciones, costes, nutrición e historial se guardan en el navegador de cada dispositivo. No hay cuentas reales ni sincronización en la nube. El planificador no suma cantidades de ingredientes distintos ni calcula precios reales de supermercados. Las traducciones de la interfaz y el contenido de las recetas no están completamente traducidos; parte de las nuevas pantallas aparece en español. Las fotografías son ilustrativas y proceden de un servicio externo.
+
+## Preferencias de intolerancias
+
+La aplicación permite marcar huevo, leche/lactosa y gluten desde **Mi perfil**. Las recetas muestran avisos cuando sus etiquetas de alérgenos o ingredientes parecen coincidir y la ficha ofrece ideas generales para adaptarlas. Las preferencias se almacenan localmente en el navegador.
+
+**Aviso de seguridad:** la detección depende de los datos escritos en cada receta y no garantiza que un plato sea apto. Hay que comprobar las etiquetas de productos envasados, trazas y contaminación cruzada. Las intolerancias y las alergias no son lo mismo; si existe alergia o una indicación médica, las sustituciones deben verificarse con un profesional sanitario cualificado y el fabricante.
