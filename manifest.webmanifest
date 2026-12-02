@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "ChefIA — Cada plato cuenta una historia",
+  "short_name": "ChefIA",
+  "description": "Recetas, asistente de cocina y lista de la compra.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f0e7",
+  "theme_color": "#946b4a",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
