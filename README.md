@@ -26,3 +26,7 @@ No se necesitan claves API para la versión estática. No publiques contraseñas
 
 ## Actualizar
 Sube los archivos a la raíz del repositorio y confirma los cambios en la rama `main`. GitHub Pages publicará la nueva versión automáticamente cuando termine el despliegue.
+
+
+## Idiomas y recetario ampliado
+La interfaz permite seleccionar español, francés e inglés. El recetario incluye 70 recetas; los nombres, ingredientes y pasos de las recetas se mantienen en español en esta versión.
