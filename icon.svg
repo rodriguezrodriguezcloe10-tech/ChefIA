@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#946b4a"/>
+  <path d="M142 245c-42-13-57-61-27-91 19-19 48-21 70-8 3-53 47-91 96-82 38 7 63 39 62 77 30-10 65 6 76 37 12 35-8 71-43 81v132H142z" fill="#fffaf2"/>
+  <path d="M142 260h234v115H142z" fill="#e7d2bb"/>
+  <path d="M174 311h170" stroke="#946b4a" stroke-width="18" stroke-linecap="round"/>
+  <text x="256" y="438" text-anchor="middle" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#fffaf2">ChefIA</text>
+</svg>
