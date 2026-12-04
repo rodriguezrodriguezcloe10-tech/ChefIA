@@ -1,5 +1,5 @@
 /* ChefIA service worker: caché básica para GitHub Pages, sin backend. */
-const CACHE_NAME = 'chefia-static-v6';
+const CACHE_NAME = 'chefia-static-v7';
 const CORE_FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', event => {
