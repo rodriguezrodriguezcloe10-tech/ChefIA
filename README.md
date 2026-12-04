@@ -61,6 +61,6 @@ La aplicación permite marcar huevo, leche/lactosa y gluten desde **Mi perfil**.
 
 ## Ilustraciones de recetas
 - Las recetas con fotografía verificada muestran una imagen específica y su atribución; las demás conservan el cuenco ilustrado.
-- En esta actualización se han asignado fotografías verificadas a las recetas 1–7, 10, 12, 13, 15, 18, 21, 23, 25, 26 y 29: tortilla de patatas, gazpacho, paella de verduras, croquetas de jamón, patatas bravas, salmorejo, pisto manchego, brownie, galletas de avena, arroz con leche, torrijas, crema de calabaza, tostada de aguacate, yogur con fruta y granola, muffin de arándanos, sándwich vegetal y pizza margarita.
-- Las recetas 8, 9, 11, 14, 16, 17, 19, 20, 22, 24, 27, 28, 30–80 aún no tienen fotografía verificada; no se les asigna una imagen genérica.
+- Hay fotografías verificadas para las recetas 1–7, 10–15, 18, 21–23, 25, 26 y 29: tortilla de patatas, gazpacho, paella de verduras, croquetas de jamón, patatas bravas, salmorejo, pisto manchego, brownie, galletas de avena, tarta de queso, arroz con leche, mousse de limón, torrijas, crema de calabaza, tostada de aguacate, tortitas de plátano, yogur con fruta y granola, muffin de arándanos, sándwich vegetal y pizza margarita.
+- Las recetas 8, 9, 16, 17, 19, 20, 24, 27, 28 y 30–80 aún no tienen fotografía verificada; no se les asigna una imagen genérica.
 - El recetario real del código contiene 60 recetas, no 80; se ha corregido el contador visible para no anunciar recetas inexistentes.
