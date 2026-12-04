@@ -33,7 +33,7 @@ return '<span class="dish-illustration"><svg viewBox="0 0 200 200" role="img" ar
 const old=window.card;
 if(typeof old==="function")window.card=function(r){return old(r).replace(/<div class="food">[\s\S]*?<\/div>/,'<div class="food">'+draw(r)+'</div>')};
 const detail=window.renderDetail;
-if(typeof detail==="function")window.renderDetail=function(){detail();const r=window.current;if(r){const h=document.querySelector(".recipe-hero");if(h)h.innerHTML=draw(r)}};
+if(typeof detail==="function")window.renderDetail=function(){detail();const r=(typeof current!=="undefined"?current:null);if(r){const h=document.querySelector(".recipe-hero");if(h)h.innerHTML=draw(r)}};
 const st=document.createElement("style");st.textContent=".food{height:auto!important;aspect-ratio:1/1!important;padding:12px;background:#f1e5d6!important;display:grid;place-items:center}.dish-illustration{display:block;width:100%;height:100%;max-width:250px;max-height:250px}.dish-illustration svg{width:100%;height:100%;display:block}.recipe-hero{aspect-ratio:1/1;min-height:0!important;max-width:480px;margin:auto;padding:16px;background:#f1e5d6!important}.recipe-hero .dish-illustration{max-width:100%;max-height:100%}";document.head.appendChild(st);
 if(typeof renderHome==="function")renderHome();if(typeof renderRecipes==="function")renderRecipes();if(typeof renderFavorites==="function")renderFavorites();
 })();
