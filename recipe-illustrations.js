@@ -35,17 +35,17 @@ function apply(){
   const food=card.querySelector(".food"),title=card.querySelector("h3");
   if(!food||!title||food.dataset.illustrated==="yes")return;
   const btn=card.querySelector('button[onclick*="openRecipe("]');
-  const match=btn&&btn.getAttribute("onclick").match(/openRecipe\\((\\d+)\\)/);
+  const match=btn&&btn.getAttribute("onclick").match(/openRecipe\((\d+)\)/);
   food.innerHTML=draw({id:match?+match[1]:1,name:title.textContent.trim()});
   food.dataset.illustrated="yes";
  });
  document.querySelectorAll(".recipe-hero").forEach(hero=>{
   const detail=hero.closest("#detailPage")||document.querySelector("#detailPage");
-  const title=detail&&detail.querySelector(".section-head h2");
+  const title=detail&&detail.querySelector(".section-head h2, h2");
   if(!title||hero.dataset.illustrated==="yes")return;
   const buttons=detail.querySelectorAll('button[onclick*="openRecipe("]');
   const name=title.textContent.trim();
-  const idMatch=detail.innerHTML.match(/toggleFav\\((\\d+)\\)/);
+  const idMatch=detail.innerHTML.match(/toggleFav\((\d+)\)/);
   hero.innerHTML=draw({id:idMatch?+idMatch[1]:1,name});
   hero.dataset.illustrated="yes";
  });
