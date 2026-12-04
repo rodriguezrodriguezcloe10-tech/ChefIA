@@ -17,40 +17,27 @@ header{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1
 @media(max-width:850px){.nav{flex-wrap:wrap}.navlinks{order:3;flex-basis:100%;justify-content:flex-start;overflow:auto}.hero{grid-template-columns:1fr;padding:28px}.hero-art{display:none}.categories{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.wrap{padding:18px 13px 50px}.grid{grid-template-columns:1fr}.categories{grid-template-columns:repeat(2,1fr)}.recipe-layout{grid-template-columns:1fr}.navtools{margin-left:auto}.hero{padding:24px}.searchbar{flex-wrap:wrap}.searchbar button{width:100%}}
 
-/* Ilustración vectorial decorativa: sustituye las fotografías externas. */
-.food{
-  position:relative;
-  isolation:isolate;
-  height:142px;
-  display:grid;
-  place-items:center;
-  font-size:4rem;
-  overflow:hidden;
-  background:
-    radial-gradient(ellipse at 50% 56%,#fffdf8 0 34%,#e9d8c3 35% 39%,transparent 40%),
-    radial-gradient(ellipse at 50% 56%,#f7ead8 0 52%,#ddc3a5 53% 56%,transparent 57%),
-    linear-gradient(135deg,#f3e5d3,#ead4bb);
+/* Presentación sencilla: un cuenco con el icono del plato. */
+.food,.recipe-hero{
+  position:relative; isolation:isolate; display:grid; place-items:center;
+  overflow:hidden; color:inherit;
+  background:linear-gradient(145deg,#f3e7d8,#ead8c3)!important;
 }
-.food::before{
-  content:"";
-  position:absolute;
-  z-index:-1;
-  width:112px;height:112px;
-  border-radius:50%;
-  border:5px solid rgba(255,255,255,.82);
-  box-shadow:0 5px 13px rgba(90,60,35,.12),inset 0 0 0 3px rgba(191,151,108,.24);
+.food{height:142px;font-size:4rem}
+.food::before,.recipe-hero::before{
+  content:"";position:absolute;z-index:-1;width:112px;height:65px;
+  top:50%;left:50%;transform:translate(-50%,-28%);
+  border-radius:8px 8px 58px 58px;
+  background:linear-gradient(180deg,#fffdf8 0%,#f8f0e5 70%,#e7d4bd 100%);
+  border:3px solid #d7c1a8;border-top:7px solid #fffaf2;
+  box-shadow:0 9px 14px rgba(90,60,35,.14);
 }
-.food::after{
-  content:"";
-  position:absolute;
-  z-index:-1;
-  width:18px;height:18px;
-  border-radius:100% 0 100% 0;
-  background:#91a77a;
-  transform:translate(43px,-36px) rotate(25deg);
-  box-shadow:-62px 35px 0 -3px #a9b88e, 55px 54px 0 -5px #91a77a;
+.food::after,.recipe-hero::after{
+  content:"";position:absolute;z-index:-1;width:72px;height:8px;
+  top:calc(50% + 33px);left:50%;transform:translateX(-50%);
+  border-radius:50%;background:#d6bea3;
 }
-
+.recipe-hero{min-height:250px;font-size:8rem;aspect-ratio:1/1;border-radius:18px}
 </style></head>
 <body>
 <header><div class="nav"><div class="brand"><span class="hat">👨‍🍳</span> ChefIA</div>
@@ -179,6 +166,5 @@ if(typeof renderRecipes==='function')renderRecipes();
 </script>
 
 <script src="chefia-plus.js"></script>
-<script src="recipe-illustrations.js"></script>
 <script src="intolerances.js"></script>
 </body></html>
