@@ -29,7 +29,7 @@ Sube los archivos a la raíz del repositorio y confirma los cambios en la rama `
 
 
 ## Idiomas y recetario ampliado
-La interfaz permite seleccionar español, francés e inglés. El recetario incluye 70 recetas; los nombres, ingredientes y pasos de las recetas se mantienen en español en esta versión.
+La interfaz permite seleccionar español, francés e inglés. El código actual contiene 60 recetas (50 iniciales y 10 añadidas); los nombres, ingredientes y pasos de las recetas se mantienen en español en esta versión.
 
 
 ## Funciones ampliadas (ChefIA Plus)
@@ -43,7 +43,7 @@ La interfaz permite seleccionar español, francés e inglés. El recetario inclu
 - Coste estimado introducido por el usuario y filtro por presupuesto.
 - Valoraciones locales, historial con fecha y perfil ampliado.
 - Compartir recetas mediante el menú del dispositivo o copiando el texto.
-- Fotografías ilustrativas externas por categoría; necesitan conexión a Internet y pueden no representar exactamente cada plato.
+- Fotografías específicas para las recetas con fuente comprobada; el resto conserva el cuenco ilustrado.
 
 ### Límites de esta versión
 
@@ -60,5 +60,7 @@ La aplicación permite marcar huevo, leche/lactosa y gluten desde **Mi perfil**.
 
 
 ## Ilustraciones de recetas
-- Las recetas sin fotografía verificada conservan el diseño sencillo del cuenco con el icono de su categoría.
-- No se asignan fotografías genéricas por categoría para evitar mostrar platos que no correspondan con la receta.
+- Las recetas con fotografía verificada muestran una imagen específica y su atribución; las demás conservan el cuenco ilustrado.
+- En esta actualización se han asignado fotografías verificadas a las recetas 1–7 y 10: tortilla de patatas, gazpacho, paella de verduras, croquetas de jamón, patatas bravas, salmorejo, pisto manchego y brownie.
+- Las recetas 8, 9 y 11–80 aún no tienen fotografía verificada; no se les asigna una imagen genérica.
+- El recetario real del código contiene 60 recetas, no 80; se ha corregido el contador visible para no anunciar recetas inexistentes.
