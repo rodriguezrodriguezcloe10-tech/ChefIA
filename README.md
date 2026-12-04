@@ -54,3 +54,7 @@ Los datos del planificador, perfil, valoraciones, costes, nutrición e historial
 La aplicación permite marcar huevo, leche/lactosa y gluten desde **Mi perfil**. Las recetas muestran avisos cuando sus etiquetas de alérgenos o ingredientes parecen coincidir y la ficha ofrece ideas generales para adaptarlas. Las preferencias se almacenan localmente en el navegador.
 
 **Aviso de seguridad:** la detección depende de los datos escritos en cada receta y no garantiza que un plato sea apto. Hay que comprobar las etiquetas de productos envasados, trazas y contaminación cruzada. Las intolerancias y las alergias no son lo mismo; si existe alergia o una indicación médica, las sustituciones deben verificarse con un profesional sanitario cualificado y el fabricante.
+
+### Fotografías específicas por receta
+- La aplicación busca una fotografía asociada al nombre de cada plato, tanto en las tarjetas como en la ficha de receta, en lugar de reutilizar una imagen genérica por categoría.
+- Las imágenes se sirven desde un proveedor externo gratuito y requieren conexión a Internet. La selección depende de los resultados disponibles del proveedor, por lo que alguna fotografía podría no coincidir exactamente; si ocurre, se puede corregir con una imagen concreta.
