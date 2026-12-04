@@ -1,48 +1,85 @@
-/* CHEFIA_RECIPE_SPECIFIC_IMAGES_V1
-   Busca una fotografía por plato (no una imagen genérica por categoría).
-   Servicio externo gratuito; necesita conexión a Internet.
+/* CHEFIA_RECIPE_SPECIFIC_IMAGES_V2
+   Fotografías desde TheMealDB: se usa una imagen solo si la búsqueda devuelve
+   un plato cuyo nombre coincide suficientemente. Si no hay coincidencia,
+   se conserva el icono de la receta; nunca se sustituye por una foto aleatoria.
 */
 (()=>{
 "use strict";
-const $=s=>document.querySelector(s);
-const imageUrl=r=>{
-  const aliases={
-    1:"Spanish potato omelette tortilla de patatas",2:"Spanish gazpacho soup",3:"Spanish vegetable paella rice",4:"Spanish ham croquettes croquetas",5:"patatas bravas Spanish potatoes",6:"salmorejo Spanish tomato soup",7:"pisto manchego Spanish ratatouille",8:"Spanish tuna empanada",9:"Spanish yogurt sponge cake bizcocho",10:"chocolate brownie",11:"Spanish baked cheesecake",12:"oatmeal cookies",13:"Spanish rice pudding arroz con leche",14:"lemon mousse dessert",15:"Spanish torrijas French toast",
-    16:"quinoa salad avocado cucumber",17:"baked salmon lemon broccoli",18:"pumpkin soup cream",19:"chicken vegetable stir fry",20:"Spanish lentil stew lentejas",21:"avocado toast",22:"banana pancakes",23:"yogurt fruit granola bowl",24:"strawberry banana smoothie",25:"blueberry muffins",26:"vegetable sandwich bocadillo",27:"pasta pesto",28:"meat lasagna",29:"homemade pizza mushrooms mozzarella",30:"hake green sauce merluza",31:"Spanish chicken rice arroz con pollo",32:"homemade cheeseburger",33:"vegetable quiche",34:"chickpea salad",35:"vegetarian chickpea burger",36:"chickpea curry",51:"Spanish lentil stew",52:"Spanish meatballs tomato sauce",53:"Spanish garlic chicken pollo al ajillo",54:"Spanish poor potatoes patatas a lo pobre",55:"Spanish egg flan custard",56:"apple tart",57:"Spanish homemade muffins magdalenas",58:"banana oatmeal porridge",59:"avocado egg toast",60:"banana pancakes",61:"pesto pasta",62:"chicken rice",63:"baked hake fish potatoes",64:"vegetable lasagna",65:"chickpea patties burger",66:"stuffed eggplant berenjenas rellenas",67:"vegetable pizza",68:"bean burrito",69:"vegetable soup",70:"chickpea salad",
-    71:"spaghetti pesto pasta",72:"mushroom risotto",73:"Mexican bean tacos",74:"vegetable quesadillas",75:"Chinese vegetable egg fried rice",76:"Japanese miso soup tofu",77:"French crepes",78:"French ratatouille",79:"chickpea coconut curry",80:"Japanese tamagoyaki omelette"
-  };
-  const term=aliases[r.id]||r.name;
-  return "https://loremflickr.com/900/650/"+encodeURIComponent(term)+ "?lock="+r.id;
+const aliases={
+1:"Spanish omelette",2:"Gazpacho",3:"Vegetarian paella",4:"Ham croquettes",5:"Patatas bravas",6:"Salmorejo",7:"Pisto",8:"Tuna empanada",9:"Yogurt cake",10:"Brownie",11:"Cheesecake",12:"Oatmeal cookies",13:"Rice pudding",14:"Lemon mousse",15:"French toast",
+16:"Quinoa salad",17:"Salmon",18:"Pumpkin soup",19:"Chicken and vegetables",20:"Lentil stew",21:"Avocado toast",22:"Banana pancakes",23:"Yogurt granola",24:"Strawberry smoothie",25:"Blueberry muffins",26:"Vegetable sandwich",27:"Pesto pasta",28:"Lasagne",29:"Pizza",30:"Hake",31:"Chicken rice",32:"Beef burger",33:"Vegetable quiche",34:"Chickpea salad",35:"Veggie burger",36:"Chickpea curry",
+51:"Lentil stew",52:"Meatballs",53:"Garlic chicken",54:"Potatoes",55:"Flan",56:"Apple tart",57:"Muffins",58:"Porridge",59:"Avocado egg toast",60:"Banana pancakes",61:"Pesto pasta",62:"Chicken rice",63:"Baked hake",64:"Vegetable lasagna",65:"Chickpea burger",66:"Stuffed eggplant",67:"Vegetable pizza",68:"Bean burrito",69:"Vegetable soup",70:"Chickpea salad",
+71:"Spaghetti pesto",72:"Mushroom risotto",73:"Bean tacos",74:"Vegetable quesadilla",75:"Fried rice",76:"Miso soup",77:"Crepes",78:"Ratatouille",79:"Chickpea curry",80:"Japanese omelette"
 };
-const fallback=r=>"https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80";
-const applyCard=(html,r)=>{
-  const src=imageUrl(r);
-  if(/<img class="foodimg"/.test(html))
-    return html.replace(/<img class="foodimg"[^>]*>/,()=>'<img class="foodimg" loading="lazy" src="'+src+'" alt="Fotografía de '+String(r.name).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))+'" data-recipe-photo="'+r.id+'" onerror="this.onerror=null;this.src=\''+fallback(r)+'\'">');
-  return html.replace(/<div class="food">[\s\S]*?<\/div>/,'<img class="foodimg" loading="lazy" src="'+src+'" alt="Fotografía de '+r.name+'" data-recipe-photo="'+r.id+'" onerror="this.onerror=null;this.src=\''+fallback(r)+'\'">');
-};
-const previousCard=window.card;
-if(typeof previousCard==="function"){
-  window.card=function(r){return applyCard(previousCard(r),r)};
+const cache=new Map();
+const norm=s=>(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+function score(a,b){
+ const x=norm(a),y=norm(b);
+ if(!x||!y)return 0;
+ if(x===y||x.includes(y)||y.includes(x))return 1;
+ const words=x.split(/(?=[a-z])/) ; // exact equality/containment preferred; no loose image guessing
+ return 0;
 }
-const previousDetail=window.renderDetail;
-if(typeof previousDetail==="function"){
-  window.renderDetail=function(){
-    previousDetail();
-    const r=window.current|| (typeof current!=="undefined"?current:null);
-    const hero=$("#detailPage .recipe-hero");
-    if(!r||!hero)return;
-    const img=document.createElement("img");
-    img.className="foodimg recipe-photo";
-    img.style.height="250px";
-    img.style.objectFit="cover";
-    img.src=imageUrl(r);
-    img.alt="Fotografía de "+r.name;
-    img.dataset.recipePhoto=r.id;
-    img.onerror=()=>{img.onerror=null;img.src=fallback(r)};
-    hero.replaceWith(img);
-  };
+async function photoFor(recipe){
+ if(cache.has(recipe.id))return cache.get(recipe.id);
+ const task=(async()=>{
+   const term=aliases[recipe.id]||recipe.name;
+   try{
+     const url="https://www.themealdb.com/api/json/v1/1/search.php?s="+encodeURIComponent(term);
+     const response=await fetch(url,{headers:{Accept:"application/json"}});
+     if(!response.ok) return null;
+     const data=await response.json();
+     const meals=Array.isArray(data.meals)?data.meals:[];
+     if(!meals.length)return null;
+     const exact=meals.find(m=>score(m.strMeal,term)===1);
+     // No mostramos un plato distinto solo porque la búsqueda sea parecida.
+     return exact&&exact.strMealThumb?exact.strMealThumb:null;
+   }catch(_){return null}
+ })();
+ cache.set(recipe.id,task);
+ return task;
 }
-if(typeof renderHome==="function")renderHome();
-if(typeof renderRecipes==="function")renderRecipes();
+function attachCardImages(){
+ const cards=document.querySelectorAll("#recipeGrid .card,#featured .card,#favoritesGrid .card");
+ cards.forEach(card=>{
+   if(card.dataset.photoLookup==="1")return;
+   const title=card.querySelector("h3");
+   const slot=card.querySelector(".food");
+   if(!title||!slot)return;
+   const recipe=(typeof RECIPES!=="undefined"?RECIPES:[]).find(r=>r.name===title.textContent.trim());
+   if(!recipe)return;
+   card.dataset.photoLookup="1";
+   photoFor(recipe).then(url=>{
+     if(!url||!slot.isConnected)return;
+     const img=document.createElement("img");
+     img.src=url;img.alt="Fotografía de "+recipe.name;img.loading="lazy";
+     img.style.cssText="width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit";
+     img.onerror=()=>img.remove();
+     slot.replaceChildren(img);
+   });
+ });
+}
+function attachDetailImage(){
+ const detail=document.querySelector("#detailPage");
+ if(!detail||detail.classList.contains("hidden"))return;
+ const recipe=typeof current!=="undefined"?current:null;
+ const hero=detail.querySelector(".recipe-hero");
+ if(!recipe||!hero||hero.dataset.photoLookup==="1")return;
+ hero.dataset.photoLookup="1";
+ photoFor(recipe).then(url=>{
+   if(!url||!hero.isConnected)return;
+   const img=document.createElement("img");
+   img.src=url;img.alt="Fotografía de "+recipe.name;img.loading="lazy";
+   img.style.cssText="width:100%;height:250px;object-fit:cover;border-radius:18px";
+   img.onerror=()=>img.remove();
+   hero.replaceChildren(img);
+ });
+}
+const observer=new MutationObserver(()=>{
+ attachCardImages();
+ attachDetailImage();
+});
+observer.observe(document.body,{childList:true,subtree:true});
+window.addEventListener("load",()=>{attachCardImages();attachDetailImage()});
+attachCardImages();
 })();
