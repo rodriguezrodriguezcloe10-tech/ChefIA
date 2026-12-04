@@ -58,3 +58,9 @@ La aplicación permite marcar huevo, leche/lactosa y gluten desde **Mi perfil**.
 ### Fotografías específicas por receta
 - La aplicación busca una fotografía asociada al nombre de cada plato, tanto en las tarjetas como en la ficha de receta, en lugar de reutilizar una imagen genérica por categoría.
 - Las imágenes se sirven desde un proveedor externo gratuito y requieren conexión a Internet. La selección depende de los resultados disponibles del proveedor, por lo que alguna fotografía podría no coincidir exactamente; si ocurre, se puede corregir con una imagen concreta.
+
+
+## Ilustraciones de recetas
+- Las tarjetas y fichas de recetas usan ilustraciones vectoriales generadas en la propia aplicación, no fotografías externas.
+- Estilo minimalista, vista superior, recipiente según el plato, paleta corta y fondo beige con sombras suaves.
+- Las ilustraciones se seleccionan según el tipo de plato y el nombre de la receta; son dibujos esquemáticos, no fotografías ni reproducciones exactas de cada preparación.
